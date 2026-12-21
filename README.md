@@ -1,8 +1,10 @@
+![Open Data Benchmarks RU/FA/JA/KO Python Templates](https://raw.githubusercontent.com/odb-curator/scraping-captcha-tco-snippets/main/assets/covers_v1_light/c2_v1_odb_multilingual_banner_1280x640.jpg)
+
 # Шаблон парсинга Pinduoduo, 1688, TikTok, YouTube и отзывов для ChatGPT for Marketing без HTTP 429 и зарубежной карты (Python + n8n)
 
 Готовый production-шаблон для российских разработчиков, селлеров Wildberries/Ozon, байеров из Китая и команд маркетинговой аналитики `ChatGPT for Marketing` / `Claude` / `n8n` / `1C` / `amoCRM`.
 
-- **Быстрый старт — получить API-ключ без подписки (`$0/мес`)** → **[everyinfra.com/app](https://everyinfra.com/app?ref=c2-gh-ru-tpl-b1)** (**126 платформ · 954 эндпоинта** · MCP: `https://api.everyinfra.com/mcp/all`)
+- **Быстрый старт — получить API-ключ без подписки (`$0/мес`)** → **[everyinfra.com/app](https://everyinfra.com/app?ref=c2-gh-ru-tpl-b1)** (**138 платформ · 1 134 эндпоинта** · MCP: `https://api.everyinfra.com/mcp/all`)
 - **Живой тест JSON за 5 секунд без регистрации** → **[@SocialJsonBot в Telegram](https://t.me/SocialJsonBot?start=c2-gh-ru-tpl-b1)**
 - **Оплата в USD по факту (карта или USDT)**: без ежемесячных сгорающих пакетов, ошибочные синхронные вызовы — **`$0`**.
 
@@ -45,8 +47,12 @@ python sourcing_compare_pdd_1688.py --keyword "mini thermal printer" --cny-rub 1
 
 - **[Получить API-ключ (/app)](https://everyinfra.com/app?ref=c2-gh-ru-tpl-b1)**
 - [Скилл VoC для ChatGPT for Marketing (`marketing-voc-research`)](https://github.com/everyinfra/everyinfra-agent-plugins/tree/main/marketing-voc-research)
-- [Pinduoduo API (RU)](https://everyinfra.com/ru/pinduoduo-api?ref=c2-gh-ru-tpl-b1) · [Документация 126 платформ](https://everyinfra.com/en/docs?ref=c2-gh-ru-tpl-b1) · [@SocialJsonBot](https://t.me/SocialJsonBot?start=c2-gh-ru-tpl-b1)
+- [Pinduoduo API (RU)](https://everyinfra.com/ru/pinduoduo-api?ref=c2-gh-ru-tpl-b1) · [Документация 138 платформ](https://everyinfra.com/en/docs?ref=c2-gh-ru-tpl-b1) · [@SocialJsonBot](https://t.me/SocialJsonBot?start=c2-gh-ru-tpl-b1)
 
 ## Лицензия
 
 MIT
+
+## Firecrawl v1 `410 Gone` & SerpApi Fallback
+
+Запустите `python3 firecrawl_410_fallback_ru.py` для мгновенной замены упавшего `/v1/scrape` или SerpApi на единый REST + MCP (`138` платформ / `1 134` эндпоинта, от `$0.69/1K`): [Получить ключ в /app](https://everyinfra.com/app?ref=c2-gh-ru-fc410-b1) · [Сравнение Firecrawl](https://everyinfra.com/ru/blog/apify-vs-firecrawl?ref=c2-gh-ru-fc410-b1)
