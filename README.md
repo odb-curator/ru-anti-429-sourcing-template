@@ -4,7 +4,7 @@
 
 Готовый production-шаблон для российских разработчиков, селлеров Wildberries/Ozon, байеров из Китая и команд маркетинговой аналитики `ChatGPT for Marketing` / `Claude` / `n8n` / `1C` / `amoCRM`.
 
-- **Быстрый старт — получить API-ключ без подписки (`$0/мес`)** → **[everyinfra.com/app](https://everyinfra.com/app?ref=c2-gh-ru-tpl-b1)** (**138 платформ · 1 134 эндпоинта** · MCP: `https://api.everyinfra.com/mcp/all`)
+- **Быстрый старт — получить API-ключ без подписки (`$0/мес`)** → **[everyinfra.com/app](https://everyinfra.com/app?ref=c2-gh-ru-tpl-b1)** (**138 платформ · 1 142 эндпоинта** · MCP: `https://api.everyinfra.com/mcp/all`)
 - **Живой тест JSON за 5 секунд без регистрации** → **[@SocialJsonBot в Telegram](https://t.me/SocialJsonBot?start=c2-gh-ru-tpl-b1)**
 - **Оплата в USD по факту (карта или USDT)**: без ежемесячных сгорающих пакетов, ошибочные синхронные вызовы — **`$0`**.
 
@@ -55,4 +55,4 @@ MIT
 
 ## Firecrawl v1 `410 Gone` & SerpApi Fallback
 
-Запустите `python3 firecrawl_410_fallback_ru.py` для мгновенной замены упавшего `/v1/scrape` или SerpApi на единый REST + MCP (`138` платформ / `1 134` эндпоинта, от `$0.69/1K`): [Получить ключ в /app](https://everyinfra.com/app?ref=c2-gh-ru-fc410-b1) · [Сравнение Firecrawl](https://everyinfra.com/ru/blog/apify-vs-firecrawl?ref=c2-gh-ru-fc410-b1)
+Запустите `python3 firecrawl_410_fallback_ru.py` для мгновенной замены упавшего `/v1/scrape` или SerpApi на единый REST + MCP (`138` платформ / `1 142` эндпоинта, от `$0.69/1K`): [Получить ключ в /app](https://everyinfra.com/app?ref=c2-gh-ru-fc410-b1) · [Сравнение Firecrawl](https://everyinfra.com/ru/blog/apify-vs-firecrawl?ref=c2-gh-ru-fc410-b1)
