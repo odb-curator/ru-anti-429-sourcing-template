@@ -4,7 +4,7 @@
 
 Готовый production-шаблон для российских разработчиков, селлеров Wildberries/Ozon, байеров из Китая и команд маркетинговой аналитики (`Claude` / `ChatGPT` / `n8n` / `1C` / `amoCRM`).
 
-- **Быстрый старт — получить API-ключ без подписки (`$0/мес`)** → **[everyinfra.com/app](https://everyinfra.com/app?ref=c2-gh-ru-tpl-b1&ui_locales=en)** (**145 платформ · 1 274 эндпоинта · 10 категорий (включая новый раздел `Jobs & hiring`: Indeed, Glassdoor, LinkedIn) · 17 AI-инструментов поиска (`/api/v1/search`) и 94 возможности Search & SEO (`/market/search-seo`)** · MCP: `https://api.everyinfra.com/mcp/all`)
+- **Быстрый старт — получить API-ключ без подписки (`$0/мес`)** → **[everyinfra.com/app](https://everyinfra.com/app?ref=c2-gh-ru-tpl-b1&ui_locales=en)** (**156 платформ · 1 595 эндпоинтов · 11 категорий (включая `Jobs & hiring` и `Business & government`) · 17 AI-инструментов поиска (`/api/v1/search`) и 94 возможности Search & SEO (`/market/search-seo`)** · MCP: `https://api.everyinfra.com/mcp/all`)
 - **Гайд по получению ключа и лимитам (для AI-агентов и CLI)** → **[everyinfra.com/auth.md](https://everyinfra.com/auth.md)**
 - **Живой тест JSON за 5 секунд без регистрации** → **[@SocialJsonBot в Telegram](https://t.me/SocialJsonBot?start=c2-gh-ru-tpl-b1)**
 - **Оплата в USD по факту (карта или USDT, без KYC)**: без ежемесячных сгорающих пакетов, жёсткий лимит на ключ (`Per-Key USD Hard Cap`), **Failed synchronous calls are not charged**.
@@ -66,13 +66,13 @@ python sourcing_compare_pdd_1688.py --keyword "mini thermal printer" --cny-rub 1
 
 ## Firecrawl v1 `410 Gone` & SerpApi Fallback
 
-Запустите `python3 firecrawl_410_fallback_ru.py` для мгновенной замены упавшего `/v1/scrape` или SerpApi на единый REST (`POST https://api.everyinfra.com/api/v1/search`) + MCP (`145` платформ / `1 274` эндпоинта / `10` категорий / `17` AI-инструментов поиска, от `$0.69/1K`): [Получить ключ в /app](https://everyinfra.com/app?ref=c2-gh-ru-fc410-b1&ui_locales=en) · [auth.md](https://everyinfra.com/auth.md)
+Запустите `python3 firecrawl_410_fallback_ru.py` для мгновенной замены упавшего `/v1/scrape` или SerpApi на единый REST (`POST https://api.everyinfra.com/api/v1/search`) + MCP (`156` платформ / `1 595` эндпоинтов / `11` категорий / `17` AI-инструментов поиска, от `$0.69/1K`): [Получить ключ в /app](https://everyinfra.com/app?ref=c2-gh-ru-fc410-b1&ui_locales=en) · [auth.md](https://everyinfra.com/auth.md)
 
 ## Прямые ссылки
 
 - **[Получить API-ключ (/app)](https://everyinfra.com/app?ref=c2-gh-ru-tpl-b1&ui_locales=en)** · **[Инструкция auth.md](https://everyinfra.com/auth.md)**
 - [Скилл VoC (`marketing-voc-research`)](https://github.com/everyinfra/everyinfra-agent-plugins/tree/main/marketing-voc-research)
-- [Pinduoduo API (RU)](https://everyinfra.com/ru/pinduoduo-api?ref=c2-gh-ru-tpl-b1) · [Документация 145 платформ](https://everyinfra.com/en/docs?ref=c2-gh-ru-tpl-b1) · [@SocialJsonBot](https://t.me/SocialJsonBot?start=c2-gh-ru-tpl-b1)
+- [Pinduoduo API (RU)](https://everyinfra.com/ru/pinduoduo-api?ref=c2-gh-ru-tpl-b1) · [Документация 156 платформ](https://everyinfra.com/en/docs?ref=c2-gh-ru-tpl-b1) · [@SocialJsonBot](https://t.me/SocialJsonBot?start=c2-gh-ru-tpl-b1)
 - Персидский шаблон Telegram-бота (`aiogram` v3 + `n8n`): [`odb-curator/fa-telegram-bot-no-kyc-template`](https://github.com/odb-curator/fa-telegram-bot-no-kyc-template)
 
 ## Лицензия
