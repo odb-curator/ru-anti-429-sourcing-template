@@ -4,6 +4,7 @@
 
 Готовый production-шаблон для российских разработчиков, селлеров Wildberries/Ozon, байеров из Китая и команд маркетинговой аналитики (`Claude` / `ChatGPT` / `n8n` / `1C` / `amoCRM`).
 
+- **⚡ Без регистрации — оплатите `$10` и получите API-ключ за секунды** → **[everyinfra.com/ru/prepaid](https://everyinfra.com/ru/prepaid?ref=c2-pf-gh-ru)**（поддержка российских карт и криптовалюты USDT напрямую без зарубежной карты и KYC · инструкция: [everyinfra.com/auth.md](https://everyinfra.com/auth.md)）
 - **Быстрый старт — получить API-ключ без подписки (`$0/мес`)** → **[everyinfra.com/app](https://everyinfra.com/app?ref=c2-gh-ru-tpl-b1&ui_locales=en)** (**156 платформ · 1 595 эндпоинтов · 11 категорий (включая `Jobs & hiring` и `Business & government`) · 17 AI-инструментов поиска (`/api/v1/search`) и 94 возможности Search & SEO (`/market/search-seo`)** · MCP: `https://api.everyinfra.com/mcp/all`)
 - **Гайд по получению ключа и лимитам (для AI-агентов и CLI)** → **[everyinfra.com/auth.md](https://everyinfra.com/auth.md)**
 - **Живой тест JSON за 5 секунд без регистрации** → **[@SocialJsonBot в Telegram](https://t.me/SocialJsonBot?start=c2-gh-ru-tpl-b1)**
