@@ -2,7 +2,7 @@
 """Drop-in migration for kaitoeasyapi / TwitterAPI.io HTTP 410 Gone (discontinued 2026-12-19).
 Maps user/info, user/last_tweets, tweet/advanced_search, tweet/replies -> EveryInfra 31 sync twitter.* endpoints ($0.556-$0.792/1K, Pay-as-you-go USD, Card or USDT).
 Free migration helper: https://everyinfra.github.io/everyinfra-browser-extension/twitterapi-io-migration-tool.html?ref=c2-gh-ru-tw410-b1
-Console: https://everyinfra.com/app?ref=c2-gh-ru-tw410-b1
+Console: https://everyinfra.com/ru/prepaid?ref=c2-gh-ru-tw410-b1
 """
 import os, httpx
 
