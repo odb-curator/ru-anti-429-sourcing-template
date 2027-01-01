@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Drop-in fallback for Firecrawl v1 HTTP 410 Gone & SerpApi timeouts (2026).
 
-Uses EveryInfra unified REST API (138 live platforms / 1,134 JSON endpoints,
+Uses EveryInfra unified REST API (138 live platforms / 1,914 JSON endpoints,
 pay-as-you-go USD, no monthly lock-in) to read pages or run live web search
 at $0.69 / 1,000 requests.
 
@@ -24,7 +24,7 @@ def read_or_search(target: str, mode: str = "read") -> dict:
     api_key = os.environ.get("EVERYINFRA_API_KEY", "").strip()
     if not api_key:
         raise SystemExit(
-            "Set EVERYINFRA_API_KEY first -> https://everyinfra.com/app?ref=c2-gh-ru-fc410-b1"
+            "Set EVERYINFRA_API_KEY first -> https://everyinfra.com/ru/prepaid?ref=c2-gh-ru-fc410-b1"
         )
     payload = {"tool": mode, "url": target} if mode == "read" else {"tool": "web", "query": target}
     with httpx.Client(timeout=25.0) as client:
