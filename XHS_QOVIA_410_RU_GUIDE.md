@@ -1,6 +1,6 @@
 # Миграция с Qovia XHS HTTP 410 и пайплайн комментариев Xiaohongshu (RedNote) для селлеров WB / Ozon (2026)
 
-> **Актуальный каталог (2026-12-28)**: `179` платформ / `1 833` метода (`Data APIs 159/1 764 + SEO / GEO 20/69`) + `17` инструментов AI Search · Единый REST-шлюз `POST https://api.everyinfra.com/api/v1/social` · **Failed synchronous calls are not charged** (сбойные синхронные запросы не тарифицируются).
+> **Актуальный каталог (2026-12-28)**: `184` платформы / `1 914` методов + `17` AI Search + `17` инструментов AI Search · Единый REST-шлюз `POST https://api.everyinfra.com/api/v1/social` · **Failed synchronous calls are not charged** (сбойные синхронные запросы не тарифицируются).
 
 ## Почему Qovia XHS отдаёт `HTTP 410` и как переехать за 5 минут
 
@@ -43,6 +43,5 @@ print("search keys:", list(search_res.keys())[:5])
 
 - **Документация Xiaohongshu API (RU)**: https://everyinfra.com/ru/xiaohongshu-api?ref=c2-xhs-ru-comments-b2
 - **Prepaid-ключ от $10 без регистрации (карты РФ / USDT без KYC)**: https://everyinfra.com/ru/prepaid?ref=c2-xhs-ru-comments-b2
-- **Полный прайс 179 платформ (USD)**: https://everyinfra.com/ru/pricing?ref=c2-xhs-ru-comments-b2
-- **Веб-версия гайда (GitHub Pages)**: https://odb-curator.github.io/scraping-captcha-tco-snippets/xhs-qovia-410-migration-ru-2026.html
+- **Полный прайс 184 платформ (USD)**: https://everyinfra.com/ru/pricing?ref=c2-xhs-ru-comments-b2
 - **Живой тест JSON в Telegram**: https://t.me/SocialJsonBot?start=c2-xhs-ru-comments-b2
