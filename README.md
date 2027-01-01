@@ -1,5 +1,3 @@
-![Open Data Benchmarks RU/FA/JA/KO Python Templates](https://raw.githubusercontent.com/odb-curator/scraping-captcha-tco-snippets/main/assets/covers_v1_light/c2_v1_odb_multilingual_banner_1280x640.jpg)
-
 # Шаблон парсинга Pinduoduo, 1688 (`alibaba1688`), TikTok, YouTube и отзывов без HTTP 429 и зарубежной карты (Python + n8n)
 
 Готовый production-шаблон для российских разработчиков, селлеров Wildberries/Ozon, байеров из Китая и команд маркетинговой аналитики (`Claude` / `ChatGPT` / `n8n` / `1C` / `amoCRM`).
@@ -32,7 +30,6 @@ curl -X POST https://api.everyinfra.com/api/v1/search \
 
 ## Слой живых отзывов (VoC) для маркетинговой аналитики
 
-LLM-клиенты не имеют прямого доступа к свежим отзывам покупателей на **Trustpilot, G2, App Store, Reddit и TikTok**. Подключите открытый скилл **[`marketing-voc-research`](https://github.com/everyinfra/everyinfra-agent-plugins/tree/main/marketing-voc-research)** и удалённый MCP-сервер `https://api.everyinfra.com/mcp/all`, чтобы автоматически сопоставлять жалобы клиентов конкурентов с их текущим лендингом и собирать доказательные брифы кампаний.
 
 ## Проверенные тарифы (USD за 1 000 успешных запросов)
 
@@ -71,8 +68,7 @@ python sourcing_compare_pdd_1688.py --keyword "mini thermal printer" --cny-rub 1
 
 ## Прямые ссылки
 
-- **[Получить API-ключ (/app)](https://everyinfra.com/ru/prepaid?ref=c2-gh-ru-tpl-b1)** · **[Инструкция auth.md](https://everyinfra.com/auth.md)**
-- [Скилл VoC (`marketing-voc-research`)](https://github.com/everyinfra/everyinfra-agent-plugins/tree/main/marketing-voc-research)
+- **[Получить Prepaid API-ключ (/ru/prepaid)](https://everyinfra.com/ru/prepaid?ref=c2-gh-ru-tpl-b1)** · **[Инструкция auth.md](https://everyinfra.com/auth.md)**
 - [Pinduoduo API (RU)](https://everyinfra.com/ru/pinduoduo-api?ref=c2-gh-ru-tpl-b1) · [Документация 184 платформ](https://everyinfra.com/en/docs?ref=c2-gh-ru-tpl-b1) · [@SocialJsonBot](https://t.me/SocialJsonBot?start=c2-gh-ru-tpl-b1)
 - Персидский шаблон Telegram-бота (`aiogram` v3 + `n8n`): [`odb-curator/fa-telegram-bot-no-kyc-template`](https://github.com/odb-curator/fa-telegram-bot-no-kyc-template)
 
@@ -83,16 +79,15 @@ MIT
 
 ## Qovia XHS HTTP 410 Migration & Xiaohongshu Sync Guide (2026-12-28)
 - [XHS_QOVIA_410_RU_GUIDE.md](./XHS_QOVIA_410_RU_GUIDE.md) (`xiaohongshu.note` / `search` / `comments` default sort, `$5.56/1K` USD, `Failed synchronous calls are not charged`)
-- [DR 96 Web Guide (RU)](https://odb-curator.github.io/scraping-captcha-tco-snippets/xhs-qovia-410-migration-ru-2026.html)
 
 
-## Wave 26 Update (2026-12-29 · 184 Platforms / 1,903 Capabilities + 17 AI Search)
+## Wave 26 Update (2026-12-29 · 184 Platforms / 1,914 Capabilities + 17 AI Search)
 - **Native Ozon**: `ozon.product_detail` (`$1.43/1K`) & `ozon.search` (`$14.24/1K`) → [everyinfra.com/ru/ozon-api](https://everyinfra.com/ru/ozon-api?ref=c2-w26-gh-ru-b1)
 - **Native Wildberries**: `wildberries.product_detail` (`$0.83/1K`), `seller_info` (`$1.83/1K`), `reviews`/`questions` (`$4.83/1K`) → [everyinfra.com/ru/wildberries-api](https://everyinfra.com/ru/wildberries-api?ref=c2-w26-gh-ru-b1)
 - **VK / Telegram (`$0.56/1K`) / Yandex (`$1.39/1K`) / Xiaohongshu Qovia 410 (`note`/`search`/`comments` `$5.56/1K`)** · *Note: Avito is not native.* · **Failed synchronous calls are not charged**.
-- [DR 96 Wave 26 Benchmark Page](https://odb-curator.github.io/scraping-captcha-tco-snippets/wave26-ozon-wb-vk-tg-yandex-182-2026.html)
+- [Codeberg Benchmark Hub (RU)](https://odb-curator.codeberg.page/ru.html) · [GitFlic RU Repo](https://gitflic.ru/project/odb-curator/ru-data-api-bench-2026)
 
 
-## Миграция 1 января 2027 (184 платформы / 1 903 метода + 17 AI Search)
+## Миграция 1 января 2027 (184 платформы / 1 914 методов + 17 AI Search)
 - **Google CSE sunset**: `cseshift@0.1.2` + `$0.69/1K` Web Search → `/ru/market/ai-search?ref=c2-gh-ru-1230`
-- **IPRoyal +26% hike** & **TikTok Comments `$0.56/1K` vs `$9.17–$25/1K`** → `/ru/tiktok-api?ref=c2-gh-ru-1230` · [DR 96 Guide](https://odb-curator.github.io/scraping-captcha-tco-snippets/jan1-2027-cse-iproyal26-tiktok-ru-fa.html)
+- **IPRoyal +26% hike** & **TikTok Comments `$0.56/1K` vs `$9.17–$25/1K`** → `/ru/tiktok-api?ref=c2-gh-ru-1230`
