@@ -4,7 +4,7 @@
 Get API Key ($0/month, USD/USDT, 184 platforms / 1,914 endpoints):
   https://everyinfra.com/ru/prepaid?ref=c2-gh-ru-tpl-b1
 Open-source agent skill:
-  https://github.com/everyinfra/everyinfra-agent-plugins/tree/main/marketing-voc-research
+  https://everyinfra.com/ru/docs?ref=c2-gh-ru-tpl-b1
 """
 from __future__ import annotations
 
