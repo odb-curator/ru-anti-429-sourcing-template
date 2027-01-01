@@ -2,7 +2,7 @@
 """Drop-in migration for Google Custom Search JSON API (permanent shutdown 2027-01-01, 10 days left).
 Replaces cx/q ($5/1K) with EveryInfra Search API ($0.694/1K, 17 search tools) & Google AI Overview ($1.25/1K).
 Free CSE migration calculator: https://everyinfra.github.io/everyinfra-browser-extension/google-cse-migration-calculator.html?ref=c2-gh-ru-cse2027-b1
-Console: https://everyinfra.com/app?ref=c2-gh-ru-cse2027-b1
+Console: https://everyinfra.com/ru/prepaid?ref=c2-gh-ru-cse2027-b1
 """
 import os, httpx
 
