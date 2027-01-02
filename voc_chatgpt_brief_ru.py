@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Pull live Trustpilot + Reddit + TikTok VoC signals for ChatGPT for Marketing briefs.
 
-Get API Key ($0/month, USD/USDT, 184 platforms / 1,914 endpoints):
+Get API Key ($0/month, USD/USDT, 184 platforms / 1,917 data capabilities + 17 AI search tools):
   https://everyinfra.com/ru/prepaid?ref=c2-gh-ru-tpl-b1
-Open-source agent skill:
+Docs:
   https://everyinfra.com/ru/docs?ref=c2-gh-ru-tpl-b1
 """
 from __future__ import annotations
@@ -29,16 +29,16 @@ def main() -> None:
         "",
     ]
     try:
-        tp_res = client.execute("trustpilot.reviews", {"domain": args.domain, "page": 1})
-        tp_items = (tp_res.get("data", {}).get("reviews") or [])[:8]
+        tp_res = client.execute("trustpilot.reviews", {"company": args.domain, "limit": 8})
+        tp_items = (tp_res.get("results") or [])[:8]
         lines.append("## 1. Trustpilot Verbatim Objections")
         for r in tp_items:
             stars = r.get("rating", "?")
             text = str(r.get("text", "")).replace("\n", " ").strip()[:240]
             lines.append(f"- `[{stars}★]` {text}")
 
-        rd_res = client.execute("reddit.painpoint", {"query": f"{args.brand} alternative", "limit": 8})
-        rd_items = (rd_res.get("data", {}).get("posts") or rd_res.get("data", {}).get("items") or [])[:8]
+        rd_res = client.execute("reddit.search", {"keyword": f"{args.brand} alternative", "limit": 8})
+        rd_items = (rd_res.get("results") or [])[:8]
         lines.append("")
         lines.append("## 2. Reddit Buyer Painpoints & Switching Triggers")
         for p in rd_items:
@@ -46,12 +46,12 @@ def main() -> None:
             url = str(p.get("url", "")).strip()
             lines.append(f"- {title} ({url})")
 
-        tt_res = client.execute("tiktok.search", {"keyword": args.brand, "count": 5})
-        tt_items = (tt_res.get("data", {}).get("videos") or tt_res.get("data", {}).get("items") or [])[:5]
+        tt_res = client.execute("tiktok.search", {"keyword": args.brand, "limit": 5})
+        tt_items = (tt_res.get("results") or [])[:5]
         lines.append("")
         lines.append("## 3. TikTok Creator Mentions")
         for v in tt_items:
-            desc = str(v.get("desc") or v.get("title") or "").replace("\n", " ").strip()[:200]
+            desc = str(v.get("text") or "").replace("\n", " ").strip()[:200]
             lines.append(f"- {desc}")
     finally:
         client.close()

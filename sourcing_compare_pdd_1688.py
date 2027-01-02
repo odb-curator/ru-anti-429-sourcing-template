@@ -21,29 +21,29 @@ def main() -> None:
     client = Anti429Client()
     rows: list[dict[str, object]] = []
     try:
-        pdd = client.execute("pinduoduo.search", {"keyword": args.keyword, "page": 1})
-        for item in (pdd.get("data", {}).get("items") or [])[:10]:
-            price_cny = float(item.get("price_cny") or 0)
+        pdd = client.execute("pinduoduo.search", {"keyword": args.keyword, "limit": 10})
+        for item in (pdd.get("results") or [])[:10]:
+            price_cny = float(item.get("price") or item.get("coupon_price") or 0)
             if price_cny <= 0:
                 continue
             landed_rub = round(price_cny * args.cny_rub + args.cargo_rub_per_kg * args.weight_kg, 1)
             rows.append({
                 "source": "pinduoduo",
-                "id": item.get("goods_id", ""),
+                "id": item.get("id", ""),
                 "title": item.get("title", ""),
                 "price_cny": price_cny,
                 "landed_rub": landed_rub,
             })
 
-        s1688 = client.execute("alibaba1688.search", {"keyword": args.keyword, "page": 1})
-        for item in (s1688.get("data", {}).get("items") or [])[:10]:
-            price_cny = float(item.get("price") or item.get("price_cny") or 0)
+        s1688 = client.execute("alibaba1688.search", {"keyword": args.keyword, "limit": 10})
+        for item in (s1688.get("results") or [])[:10]:
+            price_cny = float(item.get("price_min") or item.get("price_max") or 0)
             if price_cny <= 0:
                 continue
             landed_rub = round(price_cny * args.cny_rub + args.cargo_rub_per_kg * args.weight_kg, 1)
             rows.append({
                 "source": "alibaba1688",
-                "id": item.get("offer_id", item.get("id", "")),
+                "id": item.get("id", ""),
                 "title": item.get("title", ""),
                 "price_cny": price_cny,
                 "landed_rub": landed_rub,
@@ -54,9 +54,9 @@ def main() -> None:
     rows.sort(key=lambda r: float(r["landed_rub"]))
     out_path = Path(args.out)
     with out_path.open("w", encoding="utf-8-sig", newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["source", "id", "title", "price_cny", "landed_rub"])
-        w.writeheader()
-        w.writerows(rows)
+        w_csv = csv.DictWriter(f, fieldnames=["source", "id", "title", "price_cny", "landed_rub"])
+        w_csv.writeheader()
+        w_csv.writerows(rows)
     print(f"Saved {len(rows)} quotes to {out_path}")
 
 

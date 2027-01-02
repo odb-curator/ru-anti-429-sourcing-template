@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-"""Drop-in fallback for Firecrawl v1 HTTP 410 Gone & SerpApi timeouts (2026).
+"""Drop-in fallback for Firecrawl v1 HTTP 410 Gone & SerpApi timeouts (2027).
 
-Uses EveryInfra unified REST API (138 live platforms / 1,914 JSON endpoints,
+Uses EveryInfra unified REST API (184 live platforms / 1,917 data capabilities + 17 AI search tools,
 pay-as-you-go USD, no monthly lock-in) to read pages or run live web search
-at $0.69 / 1,000 requests.
+at $0.694 / 1,000 requests. Failed synchronous calls are not charged.
 
 Quick start:
     export EVERYINFRA_API_KEY="ei_live_..."
@@ -17,7 +17,7 @@ import sys
 import httpx
 
 
-API_URL = "https://api.everyinfra.com/api/v1/search/tools"
+API_URL = "https://api.everyinfra.com/api/v1/search"
 
 
 def read_or_search(target: str, mode: str = "read") -> dict:
@@ -26,11 +26,15 @@ def read_or_search(target: str, mode: str = "read") -> dict:
         raise SystemExit(
             "Set EVERYINFRA_API_KEY first -> https://everyinfra.com/ru/prepaid?ref=c2-gh-ru-fc410-b1"
         )
-    payload = {"tool": mode, "url": target} if mode == "read" else {"tool": "web", "query": target}
+    payload = (
+        {"tool": "read", "params": {"url": target}}
+        if mode == "read"
+        else {"tool": "web", "params": {"q": target}}
+    )
     with httpx.Client(timeout=25.0) as client:
         resp = client.post(
             API_URL,
-            headers={"Authorization": f"Bearer {api_key}"},
+            headers={"Authorization": f"Bearer {api_key}", "Content-Type": "application/json"},
             json=payload,
         )
         resp.raise_for_status()

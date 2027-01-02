@@ -32,7 +32,7 @@
       "maxTries": 3,
       "parameters": {
         "method": "POST",
-        "url": "https://api.everyinfra.com/api/v1/social/execute",
+        "url": "https://api.everyinfra.com/api/v1/social",
         "sendHeaders": true,
         "headerParameters": {
           "parameters": [
@@ -44,7 +44,7 @@
         },
         "sendBody": true,
         "specifyBody": "json",
-        "jsonBody": "={\"action\": \"pinduoduo.search\", \"params\": {\"keyword\": \"portable blender\", \"page\": 1}}"
+        "jsonBody": "={\"platform\": \"pinduoduo\", \"action\": \"search\", \"params\": {\"keyword\": \"portable blender\", \"limit\": 10}}"
       }
     }
   ],

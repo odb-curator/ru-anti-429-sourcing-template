@@ -13,7 +13,7 @@ from typing import Any
 
 import httpx
 
-GATEWAY_URL = "https://api.everyinfra.com/api/v1/social/execute"
+GATEWAY_URL = "https://api.everyinfra.com/api/v1/social"
 
 
 class Anti429Client:
@@ -48,12 +48,23 @@ class Anti429Client:
             )
 
     @staticmethod
-    def _make_key(action: str, params: dict[str, Any]) -> str:
-        raw = json.dumps({"action": action, "params": params}, sort_keys=True, ensure_ascii=False)
+    def _split_action(action: str) -> tuple[str, str]:
+        if "." in action:
+            platform, act = action.split(".", 1)
+            return platform, act
+        if "/" in action:
+            platform, act = action.split("/", 1)
+            return platform, act
+        raise ValueError(f"Expected '<platform>.<action>', got: {action!r}")
+
+    @staticmethod
+    def _make_key(platform: str, action: str, params: dict[str, Any]) -> str:
+        raw = json.dumps({"platform": platform, "action": action, "params": params}, sort_keys=True, ensure_ascii=False)
         return hashlib.sha256(raw.encode("utf-8")).hexdigest()
 
     def execute(self, action: str, params: dict[str, Any], max_retries: int = 3) -> dict[str, Any]:
-        ckey = self._make_key(action, params)
+        platform, act = self._split_action(action)
+        ckey = self._make_key(platform, act, params)
         now = time.time()
         with sqlite3.connect(self.db_path) as conn:
             row = conn.execute(
@@ -65,7 +76,10 @@ class Anti429Client:
         last_err: Exception | None = None
         for attempt in range(max_retries):
             try:
-                resp = self.http.post(GATEWAY_URL, json={"action": action, "params": params})
+                resp = self.http.post(
+                    GATEWAY_URL,
+                    json={"platform": platform, "action": act, "params": params},
+                )
                 if resp.status_code == 200:
                     data = resp.json()
                     with sqlite3.connect(self.db_path) as conn:
@@ -83,7 +97,7 @@ class Anti429Client:
             except Exception as exc:
                 last_err = exc
                 time.sleep(1.5 * (2**attempt))
-        raise RuntimeError(f"Gateway failed after {max_retries} attempts for {action}: {last_err}")
+        raise RuntimeError(f"Gateway failed after {max_retries} attempts for {platform}.{act}: {last_err}")
 
     def close(self) -> None:
         self.http.close()
