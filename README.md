@@ -77,14 +77,14 @@ python sourcing_compare_pdd_1688.py --keyword "mini thermal printer" --cny-rub 1
 MIT
 
 
-## Qovia XHS HTTP 410 Migration & Xiaohongshu Sync Guide (2026-12-28)
-- [XHS_QOVIA_410_RU_GUIDE.md](./XHS_QOVIA_410_RU_GUIDE.md) (`xiaohongshu.note` / `search` / `comments` default sort, `$5.56/1K` USD, `Failed synchronous calls are not charged`)
+## Xiaohongshu HTTP 410 Migration & Sync Guide (2026-12-28)
+- [XHS_410_MIGRATION_RU_GUIDE.md](./XHS_410_MIGRATION_RU_GUIDE.md) (`xiaohongshu.note` / `search` / `comments` default sort, `$5.56/1K` USD, `Failed synchronous calls are not charged`)
 
 
 ## Wave 26 Update (2026-12-29 · 184 Platforms / 1,914 Capabilities + 17 AI Search)
 - **Native Ozon**: `ozon.product_detail` (`$1.43/1K`) & `ozon.search` (`$14.24/1K`) → [everyinfra.com/ru/ozon-api](https://everyinfra.com/ru/ozon-api?ref=c2-w26-gh-ru-b1)
 - **Native Wildberries**: `wildberries.product_detail` (`$0.83/1K`), `seller_info` (`$1.83/1K`), `reviews`/`questions` (`$4.83/1K`) → [everyinfra.com/ru/wildberries-api](https://everyinfra.com/ru/wildberries-api?ref=c2-w26-gh-ru-b1)
-- **VK / Telegram (`$0.56/1K`) / Yandex (`$1.39/1K`) / Xiaohongshu Qovia 410 (`note`/`search`/`comments` `$5.56/1K`)** · *Note: Avito is not native.* · **Failed synchronous calls are not charged**.
+- **VK / Telegram (`$0.56/1K`) / Yandex (`$1.39/1K`) / Xiaohongshu HTTP 410 (`note`/`search`/`comments` `$5.56/1K`)** · *Note: Avito is not native.* · **Failed synchronous calls are not charged**.
 - [Codeberg Benchmark Hub (RU)](https://odb-curator.codeberg.page/ru.html) · [GitFlic RU Repo](https://gitflic.ru/project/odb-curator/ru-data-api-bench-2026)
 
 
